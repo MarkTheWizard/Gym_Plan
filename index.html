@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pla d'entrenament - 3 dies</title>
+  <title>Pla d'entrenament - Markitus8</title>
   <style>
     body {
       font-family: 'Segoe UI', Arial, sans-serif;
@@ -71,13 +71,17 @@
       font-size: 1.4em;
       color: #1e824c;
     }
-      .day.open {
+    .day.open {
       border: 2px solid #3498db;
     }
     .day-content {
       margin-top: 10px;
     }
+    .big-point {
+      font-size: 40px;
+    }
   </style>
+  
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const days = document.querySelectorAll('.day');
@@ -110,28 +114,87 @@
       });
     });
   </script>
+  <style>
+    .gif-modal {
+      display:none;
+      position:fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background:rgba(0,0,0,0.8);
+      justify-content:center;
+      align-items:center;
+      z-index:9999;
+    }
+    .gif-modal img {
+      max-width:90%;
+      max-height:90%;
+      border-radius:12px;
+      border:3px solid #fff;
+    }
+  </style>
+  <script>
+    function openGif(src){
+      const modal=document.getElementById('gifModal');
+      const img=document.getElementById('gifModalImg');
+      img.src=src;
+      modal.style.display='flex';
+    }
+    function closeGif(){
+      document.getElementById('gifModal').style.display='none';
+    }
+    // close modal with ESC key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeGif();
+    });
+  </script>
 </head>
 <body>
-  <h1>Pla d'entrenament - 3 dies</h1>
+  <h1>
+    <img onclick="event.stopPropagation(); openGif('https://media1.tenor.com/m/z9IsssWjZRQAAAAd/black-guy.gif')" src="https://media1.tenor.com/m/z9IsssWjZRQAAAAd/black-guy.gif" style="height:120px; width:auto; border-radius:8px; border:2px solid #3498db; cursor:pointer; vertical-align:middle;"/>
+    Pla d'entrenament 
+    <img onclick="event.stopPropagation(); openGif('https://media1.tenor.com/m/6PjgXO8AvnAAAAAd/push-up-next-level.gif')" src="https://media1.tenor.com/m/6PjgXO8AvnAAAAAd/push-up-next-level.gif" style="height:120px; width:auto; border-radius:8px; border:2px solid #3498db; cursor:pointer; vertical-align:middle;"/></h1>
 
   <div class="day">
     <h2>Dilluns – Tren inferior (Cames i Glutis)</h2>
     <p class="section-title">Escalfament:</p>
-    <p>5–7 min bicicleta o cinta.</p>
+    <p style="display:flex; align-items:center; gap:10px;">
+      5–7 min bicicleta o cinta
+      <img onclick="event.stopPropagation(); openGif('https://media1.tenor.com/m/394Tf4s9fPEAAAAC/fitness-piera.gif')" src="https://media1.tenor.com/m/394Tf4s9fPEAAAAC/fitness-piera.gif" style="height:120px; width:auto; border-radius:8px; border:2px solid #3498db; cursor:pointer;" />
+      <img onclick="event.stopPropagation(); openGif('https://gifdb.com/images/high/fast-running-on-curved-treadmill-i3mx635j8koi3q5a.gif')" src="https://gifdb.com/images/high/fast-running-on-curved-treadmill-i3mx635j8koi3q5a.gif" style="height:120px; width:auto; border-radius:8px; border:2px solid #3498db; cursor:pointer;" />
+    </p>
 
     <p class="section-title">Cames:</p>
     <ul>
-      <li>Leg Press: 4×10-12</li>
-      <li>Extensió de cames (màquina): 3×12-15</li>
-      <li>Curl femoral assegut/estirat: 3×12-15</li>
-      <li>Abductors: 3×15</li>
-      <li>Adductors: 3×15</li>
-      <li>Elevació de talons (calf raise): 4×12-15</li>
+      <li style="display:flex; align-items:center; gap:10px;">
+        <span class="big-point">✓</span>Leg Press: 4×10-12
+        <img onclick="event.stopPropagation(); openGif('https://media1.tenor.com/m/yBaS_oBgidsAAAAC/gym.gif')" src="https://media1.tenor.com/m/yBaS_oBgidsAAAAC/gym.gif" style="height:120px; width:auto; border-radius:8px; border:2px solid #3498db; cursor:pointer;" />
+        <img onclick="event.stopPropagation(); openGif('https://media1.tenor.com/m/viwfOn4oRCcAAAAC/leg-press-workout.gif')" src="https://media1.tenor.com/m/viwfOn4oRCcAAAAC/leg-press-workout.gif" style="height:120px; width:auto; border-radius:8px; border:2px solid #3498db; cursor:pointer;" />
+      </li>
+      <li style="display:flex; align-items:center; gap:10px;">
+        <span class="big-point">✓</span>Extensió de cames (màquina): 3×12-15
+        <img onclick="event.stopPropagation(); openGif('https://media1.tenor.com/m/bqKtsSuqilQAAAAC/gym.gif')" src="https://media1.tenor.com/m/bqKtsSuqilQAAAAC/gym.gif" style="height:120px; width:auto; border-radius:8px; border:2px solid #3498db; cursor:pointer;" />
+        <img onclick="event.stopPropagation(); openGif('https://media1.tenor.com/m/oWyRxSpXIvsAAAAC/grym-fail-leg-day.gif')" src="https://media1.tenor.com/m/oWyRxSpXIvsAAAAC/grym-fail-leg-day.gif" style="height:120px; width:auto; border-radius:8px; border:2px solid #3498db; cursor:pointer;" /></li>
+      <li style="display:flex; align-items:center; gap:10px;">
+        <span class="big-point">✓</span>Curl femoral assegut/estirat: 3×12-15
+        <img onclick="event.stopPropagation(); openGif('https://fitcron.com/wp-content/uploads/2021/04/05861301-Lever-Lying-Leg-Curl_Thighs_720.gif')" src="https://fitcron.com/wp-content/uploads/2021/04/05861301-Lever-Lying-Leg-Curl_Thighs_720.gif" style="height:120px; width:auto; border-radius:8px; border:2px solid #3498db; cursor:pointer;" /></li>
+      <li style="display:flex; align-items:center; gap:10px;">
+        <span class="big-point">✓</span>Abductors: 3×15
+        <img onclick="event.stopPropagation(); openGif('https://fitcron.com/wp-content/uploads/2021/04/05971301-Lever-Seated-Hip-Abduction_Hips-FIX_720.gif')" src="https://fitcron.com/wp-content/uploads/2021/04/05971301-Lever-Seated-Hip-Abduction_Hips-FIX_720.gif" style="height:120px; width:auto; border-radius:8px; border:2px solid #3498db; cursor:pointer;" /></li>
+      <li style="display:flex; align-items:center; gap:10px;">
+        <span class="big-point">✓</span>Adductors: 3×15
+        <img onclick="event.stopPropagation(); openGif('https://fitcron.com/wp-content/uploads/2021/04/05981301-Lever-Seated-Hip-Adduction_Thighs_720.gif')" src="https://fitcron.com/wp-content/uploads/2021/04/05981301-Lever-Seated-Hip-Adduction_Thighs_720.gif" style="height:120px; width:auto; border-radius:8px; border:2px solid #3498db; cursor:pointer;" />
+        <img onclick="event.stopPropagation(); openGif('https://hips.hearstapps.com/hmg-prod/images/adductor-1548320678.gif?crop=1xw:1xh;center,top&resize=980:*')" src="https://hips.hearstapps.com/hmg-prod/images/adductor-1548320678.gif?crop=1xw:1xh;center,top&resize=980:*" style="height:120px; width:auto; border-radius:8px; border:2px solid #3498db; cursor:pointer;" /></li>
+      <li style="display:flex; align-items:center; gap:10px;">
+        <span class="big-point">✓</span>Elevació de talons (calf raise): 4×12-15
+        <img onclick="event.stopPropagation(); openGif('https://musclemagfitness.com/wp-content/uploads/lever-seated-calf-raise-exercise.gif')" src="https://musclemagfitness.com/wp-content/uploads/lever-seated-calf-raise-exercise.gif" style="height:120px; width:auto; border-radius:8px; border:2px solid #3498db; cursor:pointer;" />
+        <img onclick="event.stopPropagation(); openGif('https://media1.tenor.com/m/qGPDWgCZk1cAAAAd/muscles-muscle.gif')" src="https://media1.tenor.com/m/qGPDWgCZk1cAAAAd/muscles-muscle.gif" style="height:120px; width:auto; border-radius:8px; border:2px solid #3498db; cursor:pointer;" /></li>
     </ul>
 
     <p class="section-title">Core:</p>
     <ul>
-      <li>Planxa 3×30-40s</li>
+      <li style="display:flex; align-items:center; gap:10px;">
+        <span class="big-point">✓</span>Planxa 3×30-40s
+        <img onclick="event.stopPropagation(); openGif('https://fitcron.com/wp-content/uploads/2021/04/04631301-Front-Plank_waist-FIX_720.gif')" src="https://fitcron.com/wp-content/uploads/2021/04/04631301-Front-Plank_waist-FIX_720.gif" style="height:120px; width:auto; border-radius:8px; border:2px solid #3498db; cursor:pointer;" /></li>
     </ul>
   </div>
 
@@ -186,5 +249,8 @@
     </ul>
   </div>
 
+  <div id="gifModal" class="gif-modal" onclick="closeGif()">
+    <img id="gifModalImg" src="" />
+  </div>
 </body>
 </html>
