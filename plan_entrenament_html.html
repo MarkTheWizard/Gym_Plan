@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pla d'entrenament - 3 dies</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #eef2f3, #dfe7ed);
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #2c3e50;
+      font-size: 2.4em;
+      letter-spacing: 1px;
+    }
+    .day {
+      cursor: pointer;
+
+      background: #ffffffcc;
+      backdrop-filter: blur(6px);
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      border: 1px solid rgba(255,255,255,0.5);
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+    .day:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+    .day h2 {
+      margin-top: 0;
+      color: #1a252f;
+      font-size: 1.8em;
+    }
+    .section-title {
+      font-weight: bold;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      color: #34495e;
+      font-size: 1.1em;
+      border-left: 4px solid #3498db;
+      padding-left: 8px;
+    }
+    ul {
+      margin-top: 5px;
+      padding-left: 22px;
+    }
+    ul li {
+      margin-bottom: 6px;
+      padding: 4px 0;
+      border-bottom: 1px dashed #ddd;
+    }
+    .recom {
+      background: #e8f9ef;
+      border-left: 8px solid #27ae60;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 40px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    }
+    .recom h3 {
+      margin-top: 0;
+      font-size: 1.4em;
+      color: #1e824c;
+    }
+      .day.open {
+      border: 2px solid #3498db;
+    }
+    .day-content {
+      margin-top: 10px;
+    }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const days = document.querySelectorAll('.day');
+
+      days.forEach(day => {
+        const content = day.innerHTML;
+        const title = day.querySelector('h2');
+        const wrapper = document.createElement('div');
+        wrapper.classList.add('day-content');
+        wrapper.innerHTML = day.innerHTML.replace(title.outerHTML, '');
+
+        day.innerHTML = '';
+        day.appendChild(title);
+        day.appendChild(wrapper);
+
+        wrapper.style.display = 'none';
+
+        day.style.cursor = 'pointer';
+        day.addEventListener('click', () => {
+          const isOpen = wrapper.style.display === 'block';
+
+          document.querySelectorAll('.day-content').forEach(c => c.style.display = 'none');
+          document.querySelectorAll('.day').forEach(d => d.classList.remove('open'));
+
+          if (!isOpen) {
+            wrapper.style.display = 'block';
+            day.classList.add('open');
+          }
+        });
+      });
+    });
+  </script>
+</head>
+<body>
+  <h1>Pla d'entrenament - 3 dies</h1>
+
+  <div class="day">
+    <h2>Dilluns – Tren inferior (Cames i Glutis)</h2>
+    <p class="section-title">Escalfament:</p>
+    <p>5–7 min bicicleta o cinta.</p>
+
+    <p class="section-title">Cames:</p>
+    <ul>
+      <li>Leg Press: 4×10-12</li>
+      <li>Extensió de cames (màquina): 3×12-15</li>
+      <li>Curl femoral assegut/estirat: 3×12-15</li>
+      <li>Abductors: 3×15</li>
+      <li>Adductors: 3×15</li>
+      <li>Elevació de talons (calf raise): 4×12-15</li>
+    </ul>
+
+    <p class="section-title">Core:</p>
+    <ul>
+      <li>Planxa 3×30-40s</li>
+    </ul>
+  </div>
+
+  <div class="day">
+    <h2>Dimecres – Tren superior Push (Pit, Espatlles, Tríceps)</h2>
+
+    <p class="section-title">Escalfament:</p>
+    <p>5 min rem o el·líptica.</p>
+
+    <p class="section-title">Pit i espatlles:</p>
+    <ul>
+      <li>Press de pit en màquina: 4×10-12</li>
+      <li>Press inclinat: 3×10-12</li>
+      <li>Pec Deck: 3×12-15</li>
+      <li>Press militar màquina: 3×10-12</li>
+      <li>Elevacions laterals: 3×12-15</li>
+    </ul>
+
+    <p class="section-title">Tríceps:</p>
+    <ul>
+      <li>Tríceps politja: 3×12-15</li>
+    </ul>
+  </div>
+
+  <div class="day">
+    <h2>Dijous – Tren superior Pull (Esquena i Bíceps)</h2>
+
+    <p class="section-title">Escalfament:</p>
+    <p>5 min cinta/rem.</p>
+
+    <p class="section-title">Esquena:</p>
+    <ul>
+      <li>Jalón al pit: 4×10-12</li>
+      <li>Rem en màquina: 4×10-12</li>
+      <li>Rem baix polia: 3×12</li>
+      <li>Pull-over màquina: 3×12-15</li>
+      <li>Face pulls: 3×12-15</li>
+    </ul>
+
+    <p class="section-title">Bíceps:</p>
+    <ul>
+      <li>Curl màquina bíceps: 3×12</li>
+      <li>Curl polia baixa: 3×12-15</li>
+    </ul>
+  </div>
+
+  <div class="recom">
+    <h3>Recomanacions generals</h3>
+    <ul>
+      <li>Estiraments 3–5 minuts al final.</li>
+      <li>Augmentar gradualment el pes cada 1–2 setmanes.</li>
+    </ul>
+  </div>
+
+</body>
+</html>
