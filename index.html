@@ -9,27 +9,34 @@
       font-family: 'Segoe UI', Arial, sans-serif;
       background: linear-gradient(135deg, #eef2f3, #dfe7ed);
       margin: 0;
-      padding: 20px;
+      padding: 15px;
       color: #333;
+      max-width: 1200px;
+      margin: 0 auto;
     }
     h1 {
       text-align: center;
       margin-bottom: 40px;
       color: #2c3e50;
-      font-size: 2.4em;
+      font-size: clamp(1.5em, 5vw, 2.4em);
       letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
     .day {
       cursor: pointer;
-
       background: #ffffffcc;
       backdrop-filter: blur(6px);
       border-radius: 16px;
-      padding: 25px;
+      padding: clamp(15px, 4vw, 25px);
       margin-bottom: 30px;
       box-shadow: 0 8px 20px rgba(0,0,0,0.1);
       border: 1px solid rgba(255,255,255,0.5);
       transition: transform 0.2s ease, box-shadow 0.3s ease;
+      overflow-x: hidden;
     }
     .day:hover {
       transform: translateY(-4px);
@@ -78,7 +85,78 @@
       margin-top: 10px;
     }
     .big-point {
-      font-size: 40px;
+      font-size: clamp(24px, 6vw, 40px);
+      flex-shrink: 0;
+    }
+    
+    /* Estilos responsivos para imágenes */
+    img[onclick*="openGif"] {
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+    
+    /* Contenedor flex responsivo para GIFs */
+    p[style*="display:flex"],
+    li[style*="display:flex"] {
+      flex-wrap: wrap;
+      gap: clamp(8px, 2vw, 10px) !important;
+    }
+    
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+      
+      .day {
+        padding: 12px;
+        margin-bottom: 20px;
+      }
+      
+      .day h2 {
+        font-size: 1.3em;
+      }
+      
+      .section-title {
+        font-size: 0.95em;
+      }
+      
+      ul {
+        padding-left: 18px;
+      }
+      
+      ul li {
+        margin-bottom: 8px;
+      }
+      
+      /* En móviles, los GIFs se dimensionan mejor */
+      p[style*="display:flex"] img,
+      li[style*="display:flex"] img {
+        max-height: 90px;
+        max-width: 100%;
+        border-radius: 8px;
+        border: 2px solid #3498db;
+        cursor: pointer;
+      }
+      
+      h1 img {
+        max-height: 80px !important;
+        width: auto !important;
+      }
+    }
+    
+    @media (min-width: 769px) {
+      /* En desktop, los GIFs tienen tamaño consistente */
+      p[style*="display:flex"] img,
+      li[style*="display:flex"] img {
+        height: 90px;
+        width: auto;
+      }
+      
+      h1 img {
+        height: 100px !important;
+        width: auto !important;
+      }
     }
   </style>
   
